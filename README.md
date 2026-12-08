@@ -1,3 +1,3 @@
 # FerPlan
 
-Versão publicada: v2.0.76
+Versão publicada: v2.0.77
