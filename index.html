@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src https://*.supabase.co https://api.binance.com https://fapi.binance.com; base-uri 'none'; form-action 'none'">
-<meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FerPlan v2.0.54</title>
+<meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FerPlan v2.0.55</title>
 <style>
 :root{--bg:#3B3838;--p:#262626;--pd:#0D0D0D;--pm:#404040;--b:#000;--t:#e8e8e8;--m:#a6a6a6;--a:#548235;--in:#0070C0;--ca:#00B0F0;--cb:#2E75B6;--y:#FFFF00;--r:#FF0000;--n:#002060;--o:#C55A11;--g:#70AD47}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:14px 'Segoe UI',system-ui,sans-serif}
@@ -60,13 +60,13 @@ td.i{padding:0}.mvw{display:inline-flex;gap:1px;align-items:center}button.mv{pad
 #nav button[data-k=planilhas]:not(.on):hover,#nav button[data-k=seg]:not(.on):hover,#nav button[data-k=hist]:not(.on):hover{background:#804E26}h4.ct{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:10px 0 5px;padding:3px 8px;background:#0F2A1A;border-left:2px solid #92D050;border-radius:4px}h4.ct .cn{font-size:15px;font-weight:800;color:#B6F26B}h4.ct .cs{font-size:15px;font-weight:800;color:#1A1405;background:#FFC000;padding:1px 9px;border-radius:10px}.nb h4.ct .cn,.nb h4.ct .cs,.nb td.i,.nb td.i input,.nb input{font-weight:400!important}.nb h4.ct.tt .cn,.nb h4.ct.tt .cs{font-weight:800!important}.nb h4.ct .cs{background:#0D0D0D;color:#00B0F0}h4.ct.tt{background:#2A2208;border-left-color:#FFC000;margin-top:14px}h4.ct.tt .cn{color:#FFD966}h4.ct{border-bottom:1px solid #92D050}h4.ct:not(.tt):has(+ .chips:not(:empty)){border-bottom:0;border-radius:4px 4px 0 0}.nb .chips:not(:empty){background:#0F2A1A;border-left:2px solid #92D050;border-bottom:0;border-radius:0 0 0 4px;padding-bottom:6px;margin-bottom:4px}h4.ct.tt{border-bottom-color:#FFC000}.box.nb>h3{font-size:22px;background:#0D0D0D;border:1px solid #FFC000;border-radius:6px;padding:8px 14px;margin:0 0 10px;display:block}/* v2.0.51 — lançamentos dos cartões: 1 por linha, com a descrição da despesa */
 .chips.lr{flex-direction:column;gap:2px}.chip.lin{display:flex;width:100%;margin-right:0;gap:4px}.chip.lin input.dsc{flex:1 1 auto;min-width:120px;text-align:left!important;color:#fff!important;background:var(--in,#1a1a1a);font-style:normal}.chip.lin input.v{flex:0 0 110px;width:110px}
 </style></head><body>
-<div id="lock" class="lock"><h1>🔒 FerPlan <small style="font-size:13px;color:var(--m)">v2.0.54</small></h1><p id="lp"></p>
+<div id="lock" class="lock"><h1>🔒 FerPlan <small style="font-size:13px;color:var(--m)">v2.0.55</small></h1><p id="lp"></p>
 <div id="ykbox" class="hid"><button class="pr" id="yk">🔑 Entrar com YubiKey</button><div style="color:var(--m);font-size:12px;margin:8px 0">ou, como segunda opção, use a senha mestra:</div></div>
 <input id="pw" type="password" placeholder="Senha mestra" autocomplete="off">
 <input id="pw2" type="password" placeholder="Repita a senha (mín. 12 caracteres)" class="hid" autocomplete="off">
 <label id="kfl"><span id="kft">Arquivo-chave (2º fator):</span> <input id="kf" type="file"></label>
-<div class="row"><button class="pr" id="go">OK</button><button id="imp" class="hid">Importar backup</button><input id="impf" type="file" class="hid"></div><div class="err" id="er"></div><a id="fg" href="#">Esqueceu a senha?</a><div id="fgp" class="hid"><b>Não há recuperação de senha.</b> O cofre é cifrado neste aparelho e a senha não é guardada em lugar nenhum.<br>• Tem <b>YubiKey</b> cadastrada? Entre com ela.<br>• Tem um backup <b>.ferplan</b> ou a cópia na nuvem? Apague o cofre deste computador, importe o backup e entre com a senha <i>dele</i>.<br><button id="fgd">Apagar cofre deste computador…</button></div></div><div id="lbg"></div><div id="lv">FerPlan v2.0.54</div>
-<div id="app" class="hid"><header><div class="r1"><b>🔒 FerPlan <small style="color:var(--m);font-weight:400">v2.0.54</small></b><nav id="nav"></nav></div><div class="r2"><button id="bb" title="Bloquear: liga a privacidade e pede a senha de novo">🔒 Bloquear</button><span id="mvslot"></span><input id="bt" type="search" placeholder="🔎 Buscar título…" autocomplete="off" spellcheck="false" title="Digite parte do título: o cursor vai até ele. Enter = próximo, Shift+Enter = anterior, Esc = limpar" style="width:190px"><span id="btn" style="color:var(--m);font-size:12px;min-width:44px"></span><button id="bu" title="Desfazer (Ctrl+Z)">↶ Desfazer</button><button id="br" title="Refazer (Ctrl+Y)">↷ Refazer</button><button id="bc" title="Calculadora (Ctrl+K)">🧮 Calculadora</button><button id="bp" title="Ctrl+P">👁 Privacidade</button><span class="sp"></span><button id="bl" title="Sair e bloquear (Ctrl+L)">SAIR</button></div></header><main id="main"></main><div id="calc" class="hid"><div class="ch"><b>🧮 Calculadora</b><button id="cx" title="Fechar">✕</button></div><div id="ch2"></div><textarea id="cd" rows="3" autocomplete="off" spellcheck="false" placeholder="0"></textarea><div id="cp"></div><div id="cm"></div><div class="cg"></div><div class="chh"><b>Memória de cálculo</b><button id="cclr" title="Limpar memória de cálculo">limpar</button></div><div id="chl"></div></div></div>
+<div class="row"><button class="pr" id="go">OK</button><button id="imp" class="hid">Importar backup</button><input id="impf" type="file" class="hid"></div><div class="err" id="er"></div><a id="fg" href="#">Esqueceu a senha?</a><div id="fgp" class="hid"><b>Não há recuperação de senha.</b> O cofre é cifrado neste aparelho e a senha não é guardada em lugar nenhum.<br>• Tem <b>YubiKey</b> cadastrada? Entre com ela.<br>• Tem um backup <b>.ferplan</b> ou a cópia na nuvem? Apague o cofre deste computador, importe o backup e entre com a senha <i>dele</i>.<br><button id="fgd">Apagar cofre deste computador…</button></div></div><div id="lbg"></div><div id="lv">FerPlan v2.0.55</div>
+<div id="app" class="hid"><header><div class="r1"><b>🔒 FerPlan <small style="color:var(--m);font-weight:400">v2.0.55</small></b><nav id="nav"></nav></div><div class="r2"><button id="bb" title="Bloquear: liga a privacidade e pede a senha de novo">🔒 Bloquear</button><span id="mvslot"></span><input id="bt" type="search" placeholder="🔎 Buscar título…" autocomplete="off" spellcheck="false" title="Digite parte do título: o cursor vai até ele. Enter = próximo, Shift+Enter = anterior, Esc = limpar" style="width:190px"><span id="btn" style="color:var(--m);font-size:12px;min-width:44px"></span><button id="bu" title="Desfazer (Ctrl+Z)">↶ Desfazer</button><button id="br" title="Refazer (Ctrl+Y)">↷ Refazer</button><button id="bc" title="Calculadora (Ctrl+K)">🧮 Calculadora</button><button id="bp" title="Ctrl+P">👁 Privacidade</button><span class="sp"></span><button id="bl" title="Sair e bloquear (Ctrl+L)">SAIR</button></div></header><main id="main"></main><div id="calc" class="hid"><div class="ch"><b>🧮 Calculadora</b><button id="cx" title="Fechar">✕</button></div><div id="ch2"></div><textarea id="cd" rows="3" autocomplete="off" spellcheck="false" placeholder="0"></textarea><div id="cp"></div><div id="cm"></div><div class="cg"></div><div class="chh"><b>Memória de cálculo</b><button id="cclr" title="Limpar memória de cálculo">limpar</button></div><div id="chl"></div></div></div>
 <script>
 'use strict';
 const $=s=>document.querySelector(s),enc=new TextEncoder(),dec=new TextDecoder();
@@ -632,27 +632,52 @@ document.addEventListener('mousemove',e=>{if(!dr)return;P.style.left=Math.max(0,
 document.addEventListener('mouseup',()=>dr=false);
 })();
 
-/* v2.0.51 — busca por título: acha, na tela aberta, o título (nome do lançamento, categoria ou rótulo) e posiciona o cursor nele */
-(()=>{const inp=document.getElementById('bt'),cnt=document.getElementById('btn');if(!inp)return;
-const st=document.createElement('style');st.textContent='.bsc-hit{outline:2px solid #FFD400!important;outline-offset:1px;background:rgba(255,212,0,.18)!important;scroll-margin-top:130px;scroll-margin-bottom:80px}';document.head.appendChild(st);
+/* v2.0.55 — busca em TODAS as telas e planilhas: acha o título/descrição/célula, leva até ele e o Enter vai para a próxima ocorrência (passando de tela e de planilha) */
+(()=>{const inp=document.getElementById('bt'),cnt=document.getElementById('btn'),M=document.getElementById('main');if(!inp||!M)return;
+const st=document.createElement('style');st.textContent='.bsc-hit{outline:3px solid #FFD400!important;outline-offset:1px;background:rgba(255,212,0,.25)!important;scroll-margin-top:140px;scroll-margin-bottom:90px}';document.head.appendChild(st);
 const nz=t=>String(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
-let lst=[],ix=-1,ult='';
-function limpa(){document.querySelectorAll('.bsc-hit').forEach(e=>e.classList.remove('bsc-hit'))}
-function acha(q){const m=document.getElementById('main');if(!m||!q)return[];const out=[],vis=e=>e.offsetParent!==null||e.getClientRects().length;
- m.querySelectorAll('input[data-t="s"],.cn,h3,h4:not(.ct),td.l,td.o,td.t,th').forEach(e=>{if(!vis(e))return;let tx;
-  if(e.tagName==='INPUT')tx=e.value;else{if(e.querySelector('input'))return;tx=e.textContent}
+const tick=()=>new Promise(r=>setTimeout(r,35));
+const vis=e=>e.offsetParent!==null||e.getClientRects().length;
+let lst=[],ix=-1,ult='',tok=0,achado=null;
+const limpa=()=>document.querySelectorAll('.bsc-hit').forEach(e=>e.classList.remove('bsc-hit'));
+const reset=()=>{tok++;lst=[];ix=-1;ult='';achado=null;limpa();cnt.textContent='';M.style.visibility=''};
+function acha(q){const out=[];M.querySelectorAll('input[data-t="s"],.cn,h3,h4:not(.ct),th,td').forEach(e=>{if(!vis(e))return;let tx;
+  if(e.tagName==='INPUT')tx=e.value;else{if(e.tagName==='TH'&&e.closest('#tb'))return;if(e.querySelector('input,.cn,h3,h4'))return;tx=e.textContent}
   if(nz(tx).includes(q))out.push(e)});return out}
-function vai(n){limpa();if(!lst.length){cnt.textContent=inp.value?'0':'';return}
- ix=((n%lst.length)+lst.length)%lst.length;const e=lst[ix];cnt.textContent=(ix+1)+'/'+lst.length;
- const alvo=e.tagName==='INPUT'?(e.closest('td')||e):e;alvo.classList.add('bsc-hit');alvo.scrollIntoView({block:'center',behavior:'smooth'});
- if(e.tagName==='INPUT'){e.focus({preventScroll:true});e.select&&e.select()}}
-function busca(novo){const q=nz(inp.value);if(!q){limpa();lst=[];ix=-1;cnt.textContent='';return}
- if(novo||q!==ult){lst=acha(q);ult=q;vai(0)}else{lst=acha(q);vai(ix+1)}}
-inp.addEventListener('input',()=>{ult='';busca(true);inp.focus({preventScroll:true})});
-inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const q=nz(inp.value);if(!q)return;lst=acha(q);if(q!==ult){ult=q;vai(0)}else vai(ix+(e.shiftKey?-1:1))}
- else if(e.key==='Escape'){inp.value='';ult='';limpa();lst=[];ix=-1;cnt.textContent='';inp.blur()}});
-/* o achado é a edição: ao digitar no campo do título achado a busca não rouba o foco; ao trocar de tela, limpa o realce */
-document.getElementById('nav')&&document.getElementById('nav').addEventListener('click',()=>{ult='';lst=[];ix=-1;cnt.textContent='';inp.value=''});
+const navBtns=()=>[...new Set([...document.querySelectorAll('#nav button[data-k]')].map(b=>b.dataset.k))];
+const curK=()=>{const b=document.querySelector('#nav > button.on[data-k],#nav button.on[data-k]');return b?b.dataset.k:null};
+const irK=k=>{const L=document.querySelectorAll('#nav button[data-k="'+k+'"]'),b=L[L.length-1];if(b)b.click()};   /* o último é o item do menu; o primeiro (▾) só abre o grupo */
+const abas=()=>[...document.querySelectorAll('#tbs button')];
+const irAba=n=>{const a=abas();if(a[n])a[n].click()};
+const abaAtual=()=>abas().findIndex(b=>b.classList.contains('on'));
+async function varre(q,meu){const ks=navBtns(),k0=curK(),a0=abaAtual(),res=[];
+ for(const k of ks){if(meu!==tok)return null;irK(k);await tick();
+  if(k==='planilhas'&&abas().length){const n=abas().length;for(let a=0;a<n;a++){if(meu!==tok)return null;irAba(a);await tick();acha(q).forEach((e,m)=>res.push({k,a,m}))}}
+  else acha(q).forEach((e,m)=>res.push({k,a:null,m}))}
+ if(k0)irK(k0);await tick();if(a0>=0&&abas().length)irAba(a0);await tick();
+ /* começa pela tela em que a pessoa está: gira a lista para a 1ª ocorrência dessa tela (ou da próxima) */
+ const pos=k=>ks.indexOf(k);let c=res.findIndex(r=>pos(r.k)>pos(k0)||(r.k===k0&&(r.a===null||r.a>=a0)));if(c>0)res.push(...res.splice(0,c));
+ return res}
+async function vai(n){limpa();if(!lst.length){cnt.textContent=inp.value?'0':'';return}
+ ix=((n%lst.length)+lst.length)%lst.length;const r=lst[ix];cnt.textContent=(ix+1)+'/'+lst.length;const meu=++tok;
+ if(curK()!==r.k){irK(r.k);await tick()}
+ if(r.a!==null&&abaAtual()!==r.a){irAba(r.a);await tick()}
+ const marca=()=>{const q=nz(inp.value),L=acha(q),e=L[Math.min(r.m,L.length-1)];if(!e)return false;achado=e;limpa();
+  const alvo=e.tagName==='INPUT'?(e.closest('td')||e):e;alvo.classList.add('bsc-hit');alvo.scrollIntoView({block:'center',behavior:'smooth'});return true};
+ if(meu!==tok)return;marca();
+ /* algumas telas se redesenham logo depois de abrir (ex.: cotações): marca de novo se o realce sumiu */
+ for(const w of [150,250,400,600]){await new Promise(z=>setTimeout(z,w));if(meu!==tok)return;if(!document.querySelector('.bsc-hit'))marca()}}
+async function busca(){const q=nz(inp.value);if(!q){reset();return}
+ const meu=++tok;cnt.textContent='buscando…';M.style.visibility='hidden';
+ let r;try{r=await varre(q,meu)}finally{if(meu===tok)M.style.visibility=''}
+ if(r===null||meu!==tok)return;ult=q;lst=r;vai(0)}
+let deb=null;
+inp.addEventListener('input',()=>{clearTimeout(deb);if(!nz(inp.value)){reset();return}deb=setTimeout(busca,350)});
+inp.addEventListener('keydown',e=>{
+ if(e.key==='Enter'){e.preventDefault();clearTimeout(deb);const q=nz(inp.value);if(!q)return;if(q!==ult||!lst.length)busca();else vai(ix+(e.shiftKey?-1:1))}
+ else if(e.key==='Escape'){inp.value='';reset();inp.blur()}
+ else if(e.key==='Tab'&&!e.shiftKey&&achado&&achado.isConnected&&achado.tagName==='INPUT'){e.preventDefault();achado.focus();try{achado.select()}catch(_){}}});
+document.getElementById('nav')&&document.getElementById('nav').addEventListener('click',ev=>{if(ev.isTrusted)reset()});
 })();
 
 /* v2.0.52 — marcador (caixa de seleção vermelha, como o "atualizado") para sair do modo de edição dos lançamentos (ou Esc) */
